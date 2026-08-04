@@ -18,4 +18,8 @@ pub mod dev_proof {
     pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
         initialize::handler(ctx)
     }
+
+    pub fn register_attestor(ctx: Context<RegisterAttestor>, attestor_wallet: Pubkey) -> Result<()> {
+        register_attestor_handler(ctx, attestor_wallet)
+    }
 }

@@ -8,8 +8,11 @@ skip-lint = false
 [programs.localnet]
 dev_proof = "7L6MVAcEDATa38PnTzSmhJKJUiEtPiRbfw7BiaommmPU"
 
+[programs.devnet]
+dev_proof = "7L6MVAcEDATa38PnTzSmhJKJUiEtPiRbfw7BiaommmPU"
+
 [provider]
-cluster = "localnet"
+cluster = "https://devnet.helius-rpc.com/?api-key=REDACTED-ROTATED-KEY"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
