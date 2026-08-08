@@ -1,5 +1,6 @@
 import * as dotenv from "dotenv";
 dotenv.config();
+import * as path from "path";
 import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 import { AnchorProvider, Program, Wallet } from "@anchor-lang/core";
 import * as fs from "fs";
@@ -28,6 +29,14 @@ console.log("Program ID:", program.programId.toBase58());
 async function main() {
   const attestorWallet = Keypair.generate();
   console.log("New attestor wallet:", attestorWallet.publicKey.toBase58());
+
+  const keypairDir = path.join(__dirname, "..", "attestor-keypairs");
+  if (!fs.existsSync(keypairDir)) {
+    fs.mkdirSync(keypairDir);
+  }
+  const keypairPath = path.join(keypairDir, `${attestorWallet.publicKey.toBase58()}.json`);
+  fs.writeFileSync(keypairPath, JSON.stringify(Array.from(attestorWallet.secretKey)));
+  console.log("Attestor keypair saved to:", keypairPath);
 
   const [attestorPda] = PublicKey.findProgramAddressSync(
     [Buffer.from("attestor"), attestorWallet.publicKey.toBuffer()],

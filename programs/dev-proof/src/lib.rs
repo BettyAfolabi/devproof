@@ -22,4 +22,8 @@ pub mod dev_proof {
     pub fn register_attestor(ctx: Context<RegisterAttestor>, attestor_wallet: Pubkey) -> Result<()> {
         register_attestor_handler(ctx, attestor_wallet)
     }
+
+    pub fn mint_credential(ctx: Context<MintCredential>, tier: u8, recipient_wallet: Pubkey) -> Result<()> {
+        mint_credential_handler(ctx, tier, recipient_wallet)
+    }
 }

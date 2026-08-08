@@ -8,4 +8,10 @@ pub enum ErrorCode {
     Unauthorized,
     #[msg("Admin pubkey not configured correctly")]
     InvalidAdminConfig,
+    #[msg("Attestor account is not active")]
+    AttestorInactive,
+    #[msg("Signer does not match the attestor account's authority")]
+    AttestorMismatch,
+    #[msg("Invalid credential tier for this instruction")]
+    InvalidTier,
 }
