@@ -14,4 +14,6 @@ pub enum ErrorCode {
     AttestorMismatch,
     #[msg("Invalid credential tier for this instruction")]
     InvalidTier,
+    #[msg("Recipient does not hold the required prerequisite tier credential")]
+    MissingPrerequisite,
 }

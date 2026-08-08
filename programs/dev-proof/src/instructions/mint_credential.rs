@@ -4,6 +4,7 @@ use anchor_spl::{
     token_interface::{Mint, TokenInterface},
 };
 use crate::state::{AttestorAccount, ProgressAccount};
+use crate::constants::tier_name;
 use crate::error::ErrorCode;
 use anchor_lang::solana_program::program::invoke;
 use anchor_spl::token_2022::spl_token_2022::{
@@ -47,6 +48,15 @@ pub struct MintCredential<'info> {
     )]
     pub mint_authority: UncheckedAccount<'info>,
 
+    /// CHECK: prerequisite tier's ProgressAccount. Required (Some) for tier > 1,
+    /// omitted (None) for tier == 1 — when None, Anchor skips this account's constraints,
+    /// so `tier - 1` is never evaluated on the tier == 1 path.
+    #[account(
+        seeds = [b"progress", recipient_wallet.as_ref(), &[tier - 1]],
+        bump = prerequisite_progress_account.bump,
+    )]
+    pub prerequisite_progress_account: Option<Account<'info, ProgressAccount>>,
+
     /// One mint per tier credential. Allocated here via bare `init`;
     /// extension init + InitializeMint2 happen manually in the handler.
     #[account(
@@ -84,7 +94,14 @@ pub fn mint_credential_handler(
     tier: u8,
     recipient_wallet: Pubkey,
 ) -> Result<()> {
-    require!(tier == 1, ErrorCode::InvalidTier);
+    require!(tier >= 1 && tier <= 4, ErrorCode::InvalidTier);
+    if tier > 1 {
+        let prereq = ctx.accounts.prerequisite_progress_account
+            .as_ref()
+            .ok_or(ErrorCode::MissingPrerequisite)?;
+        require_keys_eq!(prereq.wallet, recipient_wallet, ErrorCode::MissingPrerequisite);
+        require_eq!(prereq.tier, tier - 1, ErrorCode::MissingPrerequisite);
+    }
     require!(ctx.accounts.attestor_account.is_active, ErrorCode::AttestorInactive);
     require_keys_eq!(
         ctx.accounts.attestor_account.authority,
@@ -139,8 +156,8 @@ pub fn mint_credential_handler(
             },
             signer_seeds,
         ),
-        "DevProof Tier 1 Credential".to_string(),
-        "DEVP1".to_string(),
+        format!("DevProof {} Credential", tier_name(tier)),
+        format!("DEVP{}", tier),
         format!("https://devproof.example.com/metadata/{}/{}", recipient_wallet, tier),
     )?;
 
