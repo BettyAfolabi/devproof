@@ -26,4 +26,8 @@ pub mod dev_proof {
     pub fn mint_credential(ctx: Context<MintCredential>, tier: u8, recipient_wallet: Pubkey) -> Result<()> {
         mint_credential_handler(ctx, tier, recipient_wallet)
     }
+
+    pub fn revoke_credential(ctx: Context<RevokeCredential>, tier: u8, recipient_wallet: Pubkey) -> Result<()> {
+        revoke_credential_handler(ctx, tier, recipient_wallet)
+    }
 }
