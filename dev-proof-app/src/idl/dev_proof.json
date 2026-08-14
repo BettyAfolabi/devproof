@@ -1,0 +1,425 @@
+{
+  "address": "7L6MVAcEDATa38PnTzSmhJKJUiEtPiRbfw7BiaommmPU",
+  "metadata": {
+    "name": "dev_proof",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "mint_credential",
+      "discriminator": [
+        136,
+        108,
+        131,
+        240,
+        163,
+        102,
+        204,
+        13
+      ],
+      "accounts": [
+        {
+          "name": "attestor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "attestor_account",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  116,
+                  116,
+                  101,
+                  115,
+                  116,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "attestor"
+              }
+            ]
+          }
+        },
+        {
+          "name": "progress_account",
+          "writable": true
+        },
+        {
+          "name": "mint_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  105,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "prerequisite_progress_account",
+          "docs": [
+            "omitted (None) for tier == 1 — when None, Anchor skips this account's constraints,",
+            "so `tier - 1` is never evaluated on the tier == 1 path."
+          ],
+          "optional": true
+        },
+        {
+          "name": "mint",
+          "docs": [
+            "One mint per tier credential. Allocated here via bare `init`;",
+            "extension init + InitializeMint2 happen manually in the handler."
+          ],
+          "writable": true
+        },
+        {
+          "name": "recipient_token_account",
+          "writable": true
+        },
+        {
+          "name": "recipient_wallet_account"
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tier",
+          "type": "u8"
+        },
+        {
+          "name": "recipient_wallet",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "register_attestor",
+      "discriminator": [
+        68,
+        201,
+        86,
+        244,
+        51,
+        113,
+        15,
+        94
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "attestor_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  116,
+                  116,
+                  101,
+                  115,
+                  116,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "attestor_wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "attestor_wallet",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "revoke_credential",
+      "discriminator": [
+        38,
+        123,
+        95,
+        95,
+        223,
+        158,
+        169,
+        87
+      ],
+      "accounts": [
+        {
+          "name": "attestor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "attestor_account",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  116,
+                  116,
+                  101,
+                  115,
+                  116,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "attestor"
+              }
+            ]
+          }
+        },
+        {
+          "name": "progress_account",
+          "writable": true
+        },
+        {
+          "name": "mint_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  105,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "writable": true
+        },
+        {
+          "name": "recipient_token_account",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "tier",
+          "type": "u8"
+        },
+        {
+          "name": "recipient_wallet",
+          "type": "pubkey"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "AttestorAccount",
+      "discriminator": [
+        52,
+        128,
+        24,
+        134,
+        188,
+        104,
+        3,
+        230
+      ]
+    },
+    {
+      "name": "ProgressAccount",
+      "discriminator": [
+        14,
+        246,
+        175,
+        19,
+        160,
+        48,
+        241,
+        159
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "CustomError",
+      "msg": "Custom error message"
+    },
+    {
+      "code": 6001,
+      "name": "Unauthorized",
+      "msg": "Only the admin wallet can register attestors"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidAdminConfig",
+      "msg": "Admin pubkey not configured correctly"
+    },
+    {
+      "code": 6003,
+      "name": "AttestorInactive",
+      "msg": "Attestor account is not active"
+    },
+    {
+      "code": 6004,
+      "name": "AttestorMismatch",
+      "msg": "Signer does not match the attestor account's authority"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidTier",
+      "msg": "Invalid credential tier for this instruction"
+    },
+    {
+      "code": 6006,
+      "name": "MissingPrerequisite",
+      "msg": "Recipient does not hold the required prerequisite tier credential"
+    }
+  ],
+  "types": [
+    {
+      "name": "AttestorAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "is_active",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProgressAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "tier",
+            "type": "u8"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "attestor",
+            "type": "pubkey"
+          },
+          {
+            "name": "minted_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ],
+  "constants": [
+    {
+      "name": "ADMIN_PUBKEY",
+      "type": "string",
+      "value": "\"EHAj6mun7mEjSkHHmgo9RqNd31MMgUCcpme82eRWXQgj\""
+    },
+    {
+      "name": "SEED",
+      "type": "string",
+      "value": "\"anchor\""
+    }
+  ]
+}
