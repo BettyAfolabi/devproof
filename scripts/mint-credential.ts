@@ -82,6 +82,7 @@ async function main() {
       attestorAccount: attestorPda,
       progressAccount: progressPda,
       mintAuthority: mintAuthorityPda,
+      prerequisiteProgressAccount: program.programId,
       mint: mintPda,
       recipientTokenAccount: recipientTokenAccount,
       recipientWalletAccount: recipientWallet,
