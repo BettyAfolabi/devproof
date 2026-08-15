@@ -67,6 +67,59 @@ export function useProgressAccounts(wallet: PublicKey | null) {
     };
   }, [program, wallet]);
 
+  useEffect(() => {
+    if (!program || !wallet) {
+      return;
+    }
+
+    const connection = program.provider.connection;
+
+    const subscriptionId = connection.onProgramAccountChange(
+      program.programId,
+      (keyedAccountInfo) => {
+        const decoded = program.coder.accounts.decode<{
+          wallet: PublicKey;
+          tier: number;
+          mint: PublicKey;
+          attestor: PublicKey;
+          mintedAt: { toNumber: () => number };
+          bump: number;
+        }>("progressAccount", keyedAccountInfo.accountInfo.data);
+
+        if (decoded.wallet.toBase58() !== wallet.toBase58()) return;
+
+        setAccounts((prev) => {
+          const next = prev.filter(
+            (a) => !a.publicKey.equals(keyedAccountInfo.accountId)
+          );
+          next.push({
+            publicKey: keyedAccountInfo.accountId,
+            wallet: decoded.wallet,
+            tier: decoded.tier,
+            mint: decoded.mint,
+            attestor: decoded.attestor,
+            mintedAt: decoded.mintedAt.toNumber(),
+            bump: decoded.bump,
+          });
+          return next;
+        });
+      },
+      "confirmed",
+      [
+        {
+          memcmp: {
+            offset: 8,
+            bytes: wallet.toBase58(),
+          },
+        },
+      ]
+    );
+
+    return () => {
+      connection.removeProgramAccountChangeListener(subscriptionId);
+    };
+  }, [program, wallet]);
+
   const effectiveAccounts = program && wallet ? accounts : [];
 
   return { accounts: effectiveAccounts, loading, error };

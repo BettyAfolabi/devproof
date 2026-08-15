@@ -3,7 +3,10 @@
 import dynamic from "next/dynamic";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useProgressAccounts } from "@/hooks/useProgressAccounts";
-import { tierName } from "@/lib/tierName";
+import { CredentialGraph } from "@/components/CredentialGraph";
+import { buildTierGraph, TierNode } from "@/lib/graphData";
+import { CredentialDetailPanel } from "@/components/CredentialDetails";
+import { useState } from "react";
 
 const WalletMultiButton = dynamic(
   () =>
@@ -16,6 +19,7 @@ const WalletMultiButton = dynamic(
 export default function DashboardPage() {
   const { publicKey, connected } = useWallet();
   const { accounts, loading, error } = useProgressAccounts(publicKey);
+  const [selectedNode, setSelectedNode] = useState<TierNode | null>(null);
 
   return (
     <div className="flex flex-col flex-1 items-center gap-8 px-6 py-16 bg-zinc-50 dark:bg-black">
@@ -44,24 +48,16 @@ export default function DashboardPage() {
       )}
 
       {connected && accounts.length > 0 && (
-        <ul className="flex w-full max-w-md flex-col gap-3">
-          {accounts.map((a) => (
-            <li
-              key={a.publicKey.toBase58()}
-              className="rounded-lg border border-zinc-200 dark:border-zinc-800 p-4"
-            >
-              <p className="font-semibold text-black dark:text-zinc-50">
-                Tier {a.tier} — {tierName(a.tier)}
-              </p>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 break-all">
-                Mint: {a.mint.toBase58()}
-              </p>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Minted: {new Date(a.mintedAt * 1000).toLocaleDateString()}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <div className="flex w-full max-w-4xl flex-col items-center gap-6 md:flex-row md:items-start md:justify-center">
+          <CredentialGraph
+            graph={buildTierGraph(accounts)}
+            onNodeClick={setSelectedNode}
+          />
+          <CredentialDetailPanel
+            node={selectedNode}
+            onClose={() => setSelectedNode(null)}
+          />
+        </div>
       )}
     </div>
   );

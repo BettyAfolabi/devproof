@@ -38,7 +38,13 @@ const program = new Program(idl as any, provider);
 
 console.log("Program ID:", program.programId.toBase58());
 
-const TIER = 1;
+const tierArg = process.argv[4];
+
+if (!tierArg) {
+  throw new Error("Usage: ts-node scripts/mint-credential.ts <attestor_pubkey> <recipient_wallet> <tier>");
+}
+
+const TIER = parseInt(tierArg, 10);
 
 const [attestorPda] = PublicKey.findProgramAddressSync(
   [Buffer.from("attestor"), attestorKeypair.publicKey.toBuffer()],
@@ -74,6 +80,14 @@ console.log("Mint (PDA):", mintPda.toBase58());
 console.log("Mint authority PDA:", mintAuthorityPda.toBase58());
 console.log("Recipient token account:", recipientTokenAccount.toBase58());
 
+const prerequisiteProgressAccount =
+  TIER > 1
+    ? PublicKey.findProgramAddressSync(
+        [Buffer.from("progress"), recipientWallet.toBuffer(), Buffer.from([TIER - 1])],
+        program.programId
+      )[0]
+    : program.programId;
+
 async function main() {
   const tx = await program.methods
     .mintCredential(TIER, recipientWallet)
@@ -82,7 +96,7 @@ async function main() {
       attestorAccount: attestorPda,
       progressAccount: progressPda,
       mintAuthority: mintAuthorityPda,
-      prerequisiteProgressAccount: program.programId,
+      prerequisiteProgressAccount,
       mint: mintPda,
       recipientTokenAccount: recipientTokenAccount,
       recipientWalletAccount: recipientWallet,
