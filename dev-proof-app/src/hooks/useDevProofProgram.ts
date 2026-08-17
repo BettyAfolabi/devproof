@@ -17,7 +17,7 @@ export function useDevProofProgram() {
 
   const program = useMemo(() => {
     if (!provider) return null;
-    return new Program<DevProof>(idl as DevProof, { connection: provider.connection });
+    return new Program<DevProof>(idl as DevProof, provider);
   }, [provider]);
 
   return { program, provider };
