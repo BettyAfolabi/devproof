@@ -7,6 +7,7 @@ import { useProgressAccountsReadOnly } from "@/hooks/useProgressAccountsReadOnly
 import { CredentialGraph } from "@/components/CredentialGraph";
 import { buildTierGraph, TierNode } from "@/lib/graphData";
 import { CredentialDetailPanel } from "@/components/CredentialDetails";
+import { StatusMessage } from "@/components/StatusMessage";
 
 export default function VerifyPage() {
   const params = useParams<{ wallet: string }>();
@@ -33,27 +34,21 @@ export default function VerifyPage() {
         </p>
       </div>
 
-      {!walletKey && (
-        <p className="text-sm text-red-600 dark:text-red-400">
-          Invalid wallet address.
-        </p>
-      )}
+        {!walletKey && (
+            <StatusMessage variant="error">Invalid wallet address.</StatusMessage>
+        )}
 
-      {walletKey && loading && (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Loading credentials…
-        </p>
-      )}
+        {walletKey && loading && (
+            <StatusMessage>Loading credentials…</StatusMessage>
+        )}
 
-      {walletKey && error && (
-        <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
-      )}
+        {walletKey && error && (
+            <StatusMessage variant="error">{error}</StatusMessage>
+        )}
 
-      {walletKey && !loading && !error && accounts.length === 0 && (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          No credentials found for this wallet.
-        </p>
-      )}
+        {walletKey && !loading && !error && accounts.length === 0 && (
+            <StatusMessage>No credentials found for this wallet.</StatusMessage>
+        )}
 
       {walletKey && accounts.length > 0 && (
         <div className="flex w-full max-w-4xl flex-col items-center gap-6 md:flex-row md:items-start md:justify-center">

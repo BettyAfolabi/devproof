@@ -7,6 +7,7 @@ import { CredentialGraph } from "@/components/CredentialGraph";
 import { buildTierGraph, TierNode } from "@/lib/graphData";
 import { CredentialDetailPanel } from "@/components/CredentialDetails";
 import { useState } from "react";
+import { StatusMessage } from "@/components/StatusMessage";
 
 const WalletMultiButton = dynamic(
   () =>
@@ -26,25 +27,19 @@ export default function DashboardPage() {
       <WalletMultiButton />
 
       {!connected && (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Connect a wallet to see your credentials.
-        </p>
+        <StatusMessage>Connect a wallet to see your credentials.</StatusMessage>
       )}
 
       {connected && loading && (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Loading credentials…
-        </p>
+        <StatusMessage>Loading credentials…</StatusMessage>
       )}
 
       {connected && error && (
-        <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+        <StatusMessage variant="error">{error}</StatusMessage>
       )}
 
       {connected && !loading && !error && accounts.length === 0 && (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          No credentials found for this wallet yet.
-        </p>
+        <StatusMessage>No credentials found for this wallet yet.</StatusMessage>
       )}
 
       {connected && accounts.length > 0 && (

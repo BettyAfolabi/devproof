@@ -2,10 +2,15 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useForceLayout } from "@/hooks/useForceLayout";
+import { tierName } from "@/lib/tierName";
 import type { TierGraph, TierNode } from "@/lib/graphData";
 
 const WIDTH = 640;
 const HEIGHT = 420;
+
+function tierRef(tier: number) {
+  return `tier-${tier}/${tierName(tier).toLowerCase().replace(/\s+/g, "-")}`;
+}
 
 export function CredentialGraph({
   graph,
@@ -33,17 +38,20 @@ export function CredentialGraph({
         </filter>
       </defs>
 
-      {links.map((l) => (
-        <line
-          key={`${l.source.id}-${l.target.id}`}
-          x1={l.source.x}
-          y1={l.source.y}
-          x2={l.target.x}
-          y2={l.target.y}
-          stroke={l.source.unlocked && l.target.unlocked ? "#a855f7" : "#3f3f46"}
-          strokeWidth={2}
-        />
-      ))}
+      {links.map((l) => {
+        const merged = l.source.unlocked && l.target.unlocked;
+        return (
+          <line
+            key={`${l.source.id}-${l.target.id}`}
+            x1={l.source.x}
+            y1={l.source.y}
+            x2={l.target.x}
+            y2={l.target.y}
+            stroke={merged ? "#a855f7" : "#3f3f46"}
+            strokeWidth={2}
+          />
+        );
+      })}
 
       <AnimatePresence>
         {nodes.map((n) => (
@@ -62,21 +70,22 @@ export function CredentialGraph({
               strokeWidth={2}
               filter={n.unlocked ? "url(#node-glow)" : undefined}
               animate={{
-                fill: n.unlocked ? "#a855f7" : "#27272a",
                 opacity: n.unlocked ? 1 : 0.5,
               }}
               onClick={() => onNodeClick?.(n)}
               style={{ cursor: onNodeClick ? "pointer" : "default" }}
               transition={{ duration: 0.6 }}
             />
+
             <text
               x={n.x}
               y={n.y + 45}
               textAnchor="middle"
-              fontSize={12}
+              fontSize={11}
+              fontFamily="var(--font-mono)"
               fill={n.unlocked ? "#e4e4e7" : "#71717a"}
             >
-              {n.label}
+              {tierName(n.tier)}
             </text>
           </motion.g>
         ))}
