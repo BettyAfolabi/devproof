@@ -12,7 +12,7 @@ dev_proof = "7L6MVAcEDATa38PnTzSmhJKJUiEtPiRbfw7BiaommmPU"
 dev_proof = "7L6MVAcEDATa38PnTzSmhJKJUiEtPiRbfw7BiaommmPU"
 
 [provider]
-cluster = "https://devnet.helius-rpc.com/?api-key=REDACTED-ROTATED-KEY"
+cluster = "devnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]

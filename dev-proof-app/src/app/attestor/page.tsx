@@ -90,6 +90,7 @@ export default function AttestorPage() {
     );
     console.log("Progress PDA for this mint:", progressPda.toBase58());
 
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const [mintAuthorityPda] = PublicKey.findProgramAddressSync(
       [Buffer.from("mint_authority")],
       program.programId
