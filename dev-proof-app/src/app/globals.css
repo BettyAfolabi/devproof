@@ -34,3 +34,12 @@ code,
 .font-mono {
   font-family: var(--font-mono), monospace;
 }
+
+@keyframes toast-progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
